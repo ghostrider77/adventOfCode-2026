@@ -10,16 +10,16 @@ fn read_numbers() -> Vec<i64> {
 
 fn calc_product_of_most_frequent_ids(xs: &[i64]) -> i64 {
     let mut counts = HashMap::new();
-    for x in xs {
+    for &x in xs {
         *counts.entry(x).or_insert(0) += 1;
     }
 
-    let mut entries: Vec<_> = counts.iter().collect();
+    let mut entries: Vec<_> = counts.into_iter().collect();
     entries.sort_unstable_by(|(_, a), (_, b)| b.cmp(a));
     entries
         .into_iter()
         .take(3)
-        .map(|(id, _)| *id)
+        .map(|(id, _)| id)
         .product()
 }
 
