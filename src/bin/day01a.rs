@@ -15,7 +15,7 @@ fn calc_product_of_most_frequent_ids(xs: &[i64]) -> i64 {
     }
 
     let mut entries: Vec<_> = counts.iter().collect();
-    entries.sort_unstable_by(|a, b| b.1.cmp(a.1));
+    entries.sort_unstable_by(|(_, a), (_, b)| b.cmp(a));
     entries
         .into_iter()
         .take(3)
