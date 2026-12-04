@@ -35,13 +35,12 @@ fn squares_with_cell_as_top_left_corner(Cell {x, y}: Cell, Grid {nr_rows, nr_col
     let mut count = 0;
     for k in 1..limit {
         for r in 0..k {
-            let corners = [
-                Cell {x, y},
+            let other_corners = [
                 Cell {x: x + r, y: y + k - r},
                 Cell {x: x + k, y: y + k - 2*r},
                 Cell {x: x + k - r, y: y - r},
                 ];
-            if corners.iter().all(|corner| trees.contains(corner)) {
+            if other_corners.iter().all(|corner| trees.contains(corner)) {
                 count += 1;
             }
         }
