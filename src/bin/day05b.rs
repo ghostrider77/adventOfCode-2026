@@ -4,10 +4,10 @@ use std::io;
 
 #[derive(Debug)]
 enum Button {
-    Append {n: usize},
-    Mul {n: usize},
-    Div {n: usize},
-    Replace {n: usize, m: usize},
+    Append(usize),
+    Mul(usize),
+    Div(usize),
+    Replace(usize, usize),
     Oct,
     Bksp,
 }
@@ -15,13 +15,13 @@ enum Button {
 impl Button {
     fn from_string(s: &str) -> Self {
         if let Some(n) = sscanf!(s, "[{usize}]") {
-            Button::Append { n }
+            Button::Append(n)
         } else if let Some(n) = sscanf!(s, "[*{usize}]") {
-            Button::Mul { n }
+            Button::Mul(n)
         } else if let Some(n) = sscanf!(s, "[/{usize}]") {
-            Button::Div { n }
+            Button::Div(n)
         } else if let Some((n, m)) = sscanf!(s, "[{usize}->{usize}]") {
-            Button::Replace { n, m }
+            Button::Replace(n, m)
         } else if s == "[oct]" {
             Button::Oct
         } else if s == "[bksp]" {
@@ -33,10 +33,10 @@ impl Button {
 
     fn apply(&self, value: usize) -> usize {
         match self {
-            Button::Append { n } => 10 * value + n,
-            Button::Mul { n } => value * n,
-            Button::Div { n } => value / n,
-            Button::Replace { n, m } => value
+            Button::Append(n) => 10 * value + n,
+            Button::Mul(n) => value * n,
+            Button::Div(n) => value / n,
+            Button::Replace(n, m) => value
                 .to_string()
                 .replace(&n.to_string(), &m.to_string())
                 .parse::<usize>()
