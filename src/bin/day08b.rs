@@ -29,7 +29,6 @@ fn read_puzzle_input(lines: &[String]) -> Option<Puzzle> {
 
 fn retrieve_password(Puzzle { seed, start, length }: &Puzzle) -> String {
     let n = seed.len();
-    let mut password = String::new();
 
     let trace_back_character = |mut k| {
         while k >= n {
@@ -42,7 +41,8 @@ fn retrieve_password(Puzzle { seed, start, length }: &Puzzle) -> String {
         seed.chars().nth(k).unwrap()
     };
 
-    for k in (start-1)..(start + length - 1) {
+    let mut password = String::new();
+    for k in (start - 1)..(start + length - 1) {
         let next_char = trace_back_character(k);
         password.push(next_char);
     }
