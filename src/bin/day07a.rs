@@ -33,7 +33,10 @@ impl Instruction {
 }
 
 fn read_lines() -> Vec<String> {
-    io::stdin().lines().map(Result::unwrap).collect()
+    io::stdin()
+        .lines()
+        .map(Result::unwrap)
+        .collect()
 }
 
 fn parse_instructions(lines: &[String]) -> Vec<Instruction> {
