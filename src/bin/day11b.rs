@@ -122,7 +122,7 @@ fn apply_inverse(instruction: &Instruction, interval @ Interval { a, b }: Interv
 }
 
 fn merge_intervals(mut intervals: Vec<Interval>) -> Vec<Interval> {
-    if intervals.len() == 0 {
+    if intervals.is_empty() {
         return vec![]
     }
 
